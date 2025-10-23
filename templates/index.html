@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8"/>
+  <title>ค้นหาบ้าน</title>
+  <link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}?v=4">
+</head>
+<body>
+  <nav>
+    <a href="#" id="loginLogoutLink">เข้าสู่ระบบ</a>
+    <a href="#" id="signupAccountLink">สมัครสมาชิก</a>
+  </nav>
+
+  <main class="search-container">
+    <h1>ค้นหาบ้าน</h1>
+
+    <form id="searchForm">
+      <div class="form-grid">
+        <div>
+          <div class="input-group">
+            <label for="OverallQual">คุณภาพโดยรวม (1-10)</label>
+            <select id="OverallQual">
+              <option value="">เลือก</option>
+              <option>1</option><option>2</option><option>3</option><option>4</option>
+              <option>5</option><option>6</option><option>7</option><option>8</option>
+              <option>9</option><option>10</option>
+            </select>
+          </div>
+
+          <div class="input-group">
+            <label for="GrLivArea">พท.อยู่อาศัยเหนือพื้นดิน</label>
+            <select id="GrLivArea">
+              <option value="">เลือก</option>
+              <option>0-1000</option>
+              <option>1001-2000</option>
+              <option>2001-3000</option>
+              <option>3001-4000</option>
+              <option>4000+</option>
+            </select>
+          </div>
+
+          <div class="input-group">
+            <label for="TotalBsmtSF">พท.ชั้นใต้ดินทั้งหมด</label>
+            <select id="TotalBsmtSF">
+              <option value="">เลือก</option>
+              <option>0-1000</option>
+              <option>1001-2000</option>
+              <option>2001-3000</option>
+              <option>3000+</option>
+            </select>
+          </div>
+
+          <div class="input-group">
+            <label for="LotArea">พท.ที่ดิน</label>
+            <select id="LotArea">
+              <option value="">เลือก</option>
+              <option>0-25000</option>
+              <option>25001-50000</option>
+              <option>50001-75000</option>
+              <option>75000-100000</option>
+              <option>100000+</option>
+            </select>
+          </div>
+
+          <div class="input-group">
+            <label for="GarageCars">ความจุโรงรถ</label>
+            <select id="GarageCars">
+              <option value="">เลือก</option>
+              <option>0</option><option>1</option><option>2</option><option>3</option><option>4</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <div class="input-group">
+            <label for="Neighborhood">ย่านที่ตั้ง</label>
+            <select id="Neighborhood">
+              <option value="">เลือก</option>
+              <option>Blmngtn</option><option>Blueste</option><option>Briardl</option><option>Brooksd</option>
+              <option>ClearCr</option><option>CollgCr</option><option>Crawfor</option><option>Edwards</option>
+              <option>Gilbert</option><option>IDOTRR</option><option>MeadowV</option><option>Mitchel</option>
+              <option>NWAmes</option><option>NoRidge</option><option>NPkVill</option><option>NridgHt</option>
+              <option>NwAmes</option><option>OldTown</option><option>SWISU</option><option>Sawyer</option>
+              <option>SawyerW</option><option>Somerst</option><option>StoneBr</option><option>Timber</option>
+              <option>Veenker</option>
+            </select>
+          </div>
+
+          <div class="input-group">
+            <label for="FullBath">จำนวนห้องน้ำ</label>
+            <select id="FullBath">
+              <option value="">เลือก</option>
+              <option>0</option><option>1</option><option>2</option><option>3</option>
+            </select>
+          </div>
+
+          <div class="input-group">
+            <label for="Fireplaces">จำนวนเตาผิง</label>
+            <select id="Fireplaces">
+              <option value="">เลือก</option>
+              <option>0</option><option>1</option><option>2</option><option>3</option>
+            </select>
+          </div>
+
+          <div class="input-group">
+            <label for="BedroomAbvGr">จำนวนห้องนอน</label>
+            <select id="BedroomAbvGr">
+              <option value="">เลือก</option>
+              <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option>
+            </select>
+          </div>
+
+          <div class="input-group">
+            <label for="price_range">ช่วงงบ (USD)</label>
+            <!-- เดิมเคยใช้ id="SalePrice" ทำให้ JS อ่านไม่เจอ แก้เป็น id="price_range" -->
+            <select id="price_range">
+              <option value="">เลือก</option>
+              <option>0-100000</option>
+              <option>100001-200000</option>
+              <option>200001-300000</option>
+              <option>300001-400000</option>
+              <option>400001-500000</option>
+              <option>500000+</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <button type="submit" class="btn">ค้นหาบ้าน</button>
+    </form>
+  </main>
+
+  <script src="{{ url_for('static', filename='script.js') }}?v=3" defer></script>
+</body>
+</html>

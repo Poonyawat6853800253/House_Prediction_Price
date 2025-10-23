@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-th="เข้าสู่ระบบ" data-en="Login">เข้าสู่ระบบ</title>
+    
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}?v=4">
+   <style>
+        nav {
+            width: 100%;
+            padding: 1rem;
+            background: #6b48ff;
+            display: flex;
+            justify-content: flex-end;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+        nav a, nav select {
+            margin-left: 1rem;
+            color: black;
+            text-decoration: none;
+            background: white;
+            padding: 0.3rem 0.5rem;
+            border-radius: 4px;
+        }
+        nav a:hover {
+            text-decoration: underline;
+        }
+        .login-container{
+            margin-top: 60px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2rem;
+        }
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+            width: 100%;
+            max-width: 500px; /* กว้างขึ้นสองเท่า */
+        }
+        .input-group label {
+            font-size: 0.9rem;
+        }
+        .input-group input {
+            padding: 0.5rem;
+            font-size: 1rem;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            height: 2.5rem;
+            width: 100%; /* ใช้เต็มความกว้างของ .input-group */
+            box-sizing: border-box;
+        }
+        .toggle-password {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            font-size: 1.2rem; /* ขนาดสัญลักษณ์ให้เด่นชัด */
+        }
+        .error {
+            font-size: 0.8rem;
+            color: red;
+            display: none;
+        }
+        .btn {
+            padding: 0.75rem 2rem; /* กว้างขึ้นสองเท่า */
+            font-size: 1.2rem;
+            background-color: #6b48ff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 500px; /* กว้างขึ้นสองเท่า */
+            margin-top: 1rem;
+        }
+        .btn:hover {
+            background-color: #5a3de6;
+        }
+        .links {
+            margin-top: 1rem;
+        }
+        @media (max-width: 768px) {
+            .input-group {
+                max-width: 100%; /* ปรับให้เต็มหน้าจอในมือถือ */
+            }
+            .btn {
+                width: 100%; /* ปรับปุ่มให้เต็มในมือถือ */
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="#" id="loginLogoutLink" data-th="เข้าสู่ระบบ" data-en="Login">เข้าสู่ระบบ</a>
+        <a href="#" id="signupAccountLink" data-th="สมัครสมาชิก" data-en="Sign Up">สมัครสมาชิก</a>
+        <select id="languageSelector">
+            <option value="th">ไทย</option>
+            <option value="en">English</option>
+        </select>
+    </nav>
+    <div class="login-container">
+        <form id="loginForm" class="form-container" method="POST" action="/api/login">
+            <h2>เข้าสู่ระบบ</h2>
+            <div class="input-group">
+                <label for="username">ชื่อผู้ใช้</label>
+                <input type="text" id="username" name="username" required autocomplete="username">
+                <div id="usernameError" class="error">ชื่อผู้ใช้ต้องมีอย่างน้อย 3 ตัวอักษร</div>
+            </div>
+            <div class="input-group">
+                <label for="password">รหัสผ่าน</label>
+                <input type="password" id="password" name="password" required autocomplete="current-password">
+                <div id="passwordError" class="error">รหัสผ่านต้องมีอย่างน้อย 6 ตัวอักษร</div>
+            </div>
+            <button type="submit" class="btn">เข้าสู่ระบบ</button>
+            <div class="links" style="margin-top: 1rem; text-align: center;">
+                <a href="{{ url_for('forgotpassword_page') }}">ลืมรหัสผ่าน?</a> |
+                <a href="{{ url_for('signup_page') }}">สมัครสมาชิก</a>
+            </div>
+        </form>
+    </div>
+    <!-- สำคัญ: มี "ช่องว่าง" ก่อน defer และเติม ?v=4 กันแคช -->
+    <script src="{{ url_for('static', filename='script.js') }}?v=4" defer></script>
+</body>
+</html>

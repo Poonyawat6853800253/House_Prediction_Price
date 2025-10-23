@@ -1,0 +1,240 @@
+/* ========== Reset & Base ========== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+html, body {
+    height: 100%;
+}
+
+/* พื้นหลังไล่สี + จัดกลางคอนเทนต์หลักแบบยืดหยุ่น */
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;               /* ให้เต็มหน้าจอ */
+    background: linear-gradient(45deg, #6b48ff, #00ddeb);
+    padding-top: 64px;               /* กัน nav fixed ทับเนื้อหา */
+}
+
+/* ========== Global Nav (ทุกหน้า) ========== */
+nav {
+    width: 100%;
+    padding: 1rem;
+    background: #6b48ff;
+    display: flex;
+    justify-content: flex-end;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+}
+nav a, nav select {
+    margin-left: 1rem;
+    color: black;
+    text-decoration: none;
+    background: white;
+    padding: 0.3rem 0.5rem;
+    border-radius: 4px;
+}
+nav a:hover { text-decoration: underline; }
+
+/* ========== Shared Containers ========== */
+.login-container,
+.search-container {
+  background: white;
+  padding: 2rem 2.5rem;
+  border-radius: 10px;
+  box-shadow: 0 4px 20px rgba(0,0,0,.2);
+  width: 100%;
+  max-width: 1000px;   /* เดิม 600px → ขยายให้กว้างขึ้นที่จอปกติ */
+}
+
+/* ปรับหัวข้อให้ใหญ่ขึ้นนิด */
+.search-container h1,
+.search-container h2 {
+  font-size: 2rem;
+  margin-bottom: 1.25rem;
+}
+
+/* แบบฟอร์มสองคอลัมน์ กว้างขึ้น */
+.form-grid {
+  display: grid;
+  gap: 1.25rem 2rem;                     /* ระยะห่างแนวแถว/คอลัมน์ */
+  grid-template-columns: repeat(2, minmax(360px, 1fr)); /* เดิม 300 → 360 */
+}
+
+.results-container {
+    background: white;
+    padding: 1rem 2rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    width: 100%;
+    max-width: 1800px;
+}
+
+.login-container h2,
+.search-container h2,
+.results-container h2 {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    color: #333;
+}
+
+/* ========== Form & Inputs ========== */
+.input-group {
+    margin-bottom: 1.5rem;
+    position: relative;
+}
+.input-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: #555;
+}
+.input-group input,
+.input-group select,
+.comment-section textarea {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+    background: #fff;
+}
+.input-group input:focus,
+.input-group select:focus,
+.comment-section textarea:focus {
+    outline: none;
+    border-color: #6b48ff;
+}
+.input-group .toggle-password {
+    position: absolute;
+    right: 10px;
+    top: 60%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    color: #555;
+}
+.error {
+    color: #e74c3c;
+    font-size: 0.9rem;
+    margin-top: 0.25rem;
+    display: none;
+}
+
+/* ========== Buttons & Links ========== */
+.btn,
+.back-button,
+.comment-section .buttons button {
+    padding: 0.75rem 1.5rem;
+    background: #6b48ff;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background 0.3s ease, transform 0.05s ease;
+}
+.btn { width: 100%; }
+.btn:hover,
+.back-button:hover,
+.comment-section .buttons button:hover { background: #5538cc; }
+.btn:active,
+.back-button:active,
+.comment-section .buttons button:active { transform: translateY(1px); }
+
+.links { text-align: center; margin-top: 1rem; }
+.links a { color: #6b48ff; text-decoration: none; font-size: 0.95rem; }
+.links a:hover { text-decoration: underline; }
+
+/* ========== Results Page Layout ========== */
+.results-grid {
+    display: grid;
+    grid-template-columns: minmax(350px, 1fr) minmax(350px, 1fr) minmax(350px, 1fr);
+    gap: 2rem;
+    justify-content: center;
+}
+.result-section {
+    background: white;
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    min-height: 450px;
+}
+.results-summary { margin-top: 1rem; }
+
+/* ป้ายรายการผล (ถ้าหน้าไหนใช้) */
+.results-list { margin-top: 2rem; }
+.result-item {
+    border: 1px solid #ddd;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    border-radius: 6px;
+    background: #fff;
+}
+.result-item h3 { color: #333; margin-bottom: 0.5rem; }
+.result-item p  { color: #555; margin-bottom: 0.25rem; }
+
+/* ========== Comment Box (results) ========== */
+.comment-section {
+    padding: 1.5rem;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+}
+.comment-section .buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-top: .5rem;
+}
+
+/* ========== 2-Column Form on /home ========== */
+.form-grid {
+    display: grid;
+    gap: 2rem;
+    grid-template-columns: repeat(2, minmax(360px, 1fr));
+}
+
+/* ========== Responsive ========== */
+@media (max-width: 1200px) {
+    .results-grid {
+        grid-template-columns: minmax(300px, 1fr) minmax(300px, 1fr);
+    }
+}
+@media (max-width: 768px) {
+    /* บนจอเล็ก อย่าบังคับ body ให้สูงเท่าจอทั้งหมด เพราะมี nav fixed */
+    body { align-items: flex-start; }
+
+    .results-grid { grid-template-columns: 1fr; }
+    .result-section { grid-template-columns: 1fr; min-height: auto; }
+    .form-grid { grid-template-columns: 1fr; }
+
+    
+    
+    .search-container {
+        background: white;
+        padding: 2rem 2.5rem;
+        border-radius: 10px;
+        box-shadow: 0 4px 20px rgba(0,0,0,.2);
+        width: 100%;
+        max-width: 1000px;   /* เดิม 600px → ขยาย */
+    }
+    .search-container h1, .search-container h2 {
+        font-size: 2rem;
+        margin-bottom: 1.25rem;
+    }
+
+    .login-container,
+    .results-container {
+        padding: 1.5rem;
+        margin: 1rem;
+    }
+}
